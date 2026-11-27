@@ -1,0 +1,127 @@
+[
+  {
+    "title": "Total per region",
+    "code": [
+      "(df.groupby('region')['sales']",
+      "   .sum()",
+      "   .sort_values(ascending=False))"
+    ],
+    "head": [
+      "region",
+      "sales"
+    ],
+    "rows": [
+      [
+        "Cairo",
+        "52000"
+      ],
+      [
+        "Giza",
+        "31000"
+      ],
+      [
+        "Alex",
+        "27500"
+      ]
+    ],
+    "tip": "groupby splits, sum combines, sort_values puts the biggest first. Wrap it in brackets to chain lines."
+  },
+  {
+    "title": "Turn text into dates",
+    "code": [
+      "df['date'] = pd.to_datetime(df['date'])",
+      "df['month'] = df['date'].dt.to_period('M')"
+    ],
+    "head": [
+      "date",
+      "month"
+    ],
+    "rows": [
+      [
+        "2026-01-05",
+        "2026-01"
+      ],
+      [
+        "2026-02-11",
+        "2026-02"
+      ]
+    ],
+    "tip": "Always convert date columns first. Then .dt gives you year, month, weekday and more."
+  },
+  {
+    "title": "Pivot like Excel",
+    "code": [
+      "df.pivot_table(",
+      "  index='region',",
+      "  columns='month',",
+      "  values='sales',",
+      "  aggfunc='sum')"
+    ],
+    "head": [
+      "region",
+      "2026-01",
+      "2026-02"
+    ],
+    "rows": [
+      [
+        "Cairo",
+        "20K",
+        "32K"
+      ],
+      [
+        "Giza",
+        "14K",
+        "17K"
+      ]
+    ],
+    "tip": "pivot_table is Excel's PivotTable in one call. Add margins=True for totals."
+  },
+  {
+    "title": "VLOOKUP with merge",
+    "code": [
+      "out = df.merge(prices,",
+      "              on='sku',",
+      "              how='left')"
+    ],
+    "head": [
+      "sku",
+      "qty",
+      "price"
+    ],
+    "rows": [
+      [
+        "A1",
+        "3",
+        "9.5"
+      ],
+      [
+        "B7",
+        "1",
+        "20"
+      ]
+    ],
+    "tip": "how='left' keeps every row of df, like VLOOKUP. Check for NaN to find SKUs with no price."
+  },
+  {
+    "title": "Find missing values fast",
+    "code": [
+      "df.isna().sum()",
+      "df['age'] = df['age'].fillna(df['age'].median())"
+    ],
+    "head": [
+      "column",
+      "missing"
+    ],
+    "rows": [
+      [
+        "age",
+        "12"
+      ],
+      [
+        "city",
+        "3"
+      ]
+    ],
+    "tip": "Count missing values first, then decide: drop, fill with the median, or ask the data owner."
+  }
+]
